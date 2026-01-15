@@ -31,30 +31,12 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 // Cookie parser
 app.use(cookieParser());
 
-// CORS - Cho phép frontend truy cập API
-const allowedOrigins = [
-  'http://localhost:5173',
-  'https://thegioibep-3z8zruwan-infinitycrews-projects.vercel.app',
-  'https://thegioibepnhapkhau.vercel.app',
-  process.env.CLIENT_URL,
-].filter(Boolean);
-
-const corsOptions = {
-  origin: function (origin, callback) {
-    // Cho phép requests không có origin (mobile apps, Postman, etc.)
-    if (!origin) return callback(null, true);
-    
-    if (allowedOrigins.indexOf(origin) !== -1) {
-      callback(null, true);
-    } else {
-      console.log('❌ CORS blocked origin:', origin);
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
-  credentials: true, // Cho phép gửi cookie
+// CORS - Cho phép frontend truy cập API (tất cả origins trong development)
+app.use(cors({
+  origin: true, // Cho phép tất cả origins (tạm thời để test)
+  credentials: true,
   optionsSuccessStatus: 200,
-};
-app.use(cors(corsOptions));
+}));
 
 // Logging middleware (development)
 if (process.env.NODE_ENV === 'development') {
